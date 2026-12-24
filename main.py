@@ -5,7 +5,10 @@ import math
 
 # تهيئة Pygame
 pygame.init()
-pygame.mixer.init()
+try:
+    pygame.mixer.init()
+except pygame.error:
+    pass
 
 # إعدادات الشاشة
 WIDTH = 800

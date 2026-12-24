@@ -9,7 +9,7 @@ source.exclude_dirs = .git,.github
 source.exclude_patterns = __pycache__,*.pyc
 
 version = 1.0
-requirements = python3,pygame-ce
+requirements = python3,pygame
 
 orientation = portrait
 fullscreen = 1

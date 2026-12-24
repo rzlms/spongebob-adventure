@@ -32,3 +32,9 @@ SpongeBob Adventure is a fun platformer game where you control SpongeBob SquareP
 ### Install Pygame
 ```bash
 sudo apt install python3-pygame -y
+```
+
+## Android APK
+
+Open **Actions → Build APK → Run workflow** on the `main` branch. When the build
+completes, download the `spongebob-game-apk` artifact from that workflow run.
