@@ -66,7 +66,7 @@ jobs:
       - name: Prepare compatible Python and Pygame recipes
         run: |
           mkdir -p .buildozer/android/platform
-          git clone --depth 1 https://github.com/kivy/python-for-android.git .buildozer/android/platform/python-for-android
+          git clone --depth 1 --branch develop https://github.com/kivy/python-for-android.git .buildozer/android/platform/python-for-android
           python3 - <<'PY'
           from pathlib import Path
           import re
