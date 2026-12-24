@@ -63,7 +63,7 @@ jobs:
 
       - name: Install buildozer
         run: |
-          pip install --upgrade buildozer cython
+          pip install --upgrade buildozer
 
       - name: Prepare compatible Python and Pygame recipes
         run: |
@@ -77,7 +77,6 @@ jobs:
               "python3": "3.13.11",
               "hostpython3": "3.13.11",
               "pygame": "2.6.1",
-              "cython": "3.1.2",
           }
           root = Path(".buildozer/android/platform/python-for-android/pythonforandroid/recipes")
           for recipe, version in recipes.items():
@@ -92,6 +91,23 @@ jobs:
               if count != 1:
                   raise SystemExit(f"Could not pin {recipe} recipe to {version}")
               path.write_text(updated)
+
+          pygame_recipe = root / "pygame" / "__init__.py"
+          source = pygame_recipe.read_text()
+          dependency_line = (
+              "    depends = ['sdl2', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', "
+              "'setuptools', 'jpeg', 'png']\n"
+          )
+          if source.count(dependency_line) != 1:
+              raise SystemExit("Could not add Cython to Pygame host prerequisites")
+          pygame_recipe.write_text(
+              source.replace(
+                  dependency_line,
+                  dependency_line
+                  + "    hostpython_prerequisites = ['setuptools', 'cython==3.1.2']\n",
+                  1,
+              )
+          )
           PY
 
       - name: Build APK
