@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo apt install -y ant git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -54,6 +54,7 @@ jobs:
               raise SystemExit("Buildozer config section not found")
           settings = (
               f"android.sdk_path = {os.environ['ANDROID_SDK_ROOT']}\n"
+              "android.ant_path = /usr\n"
               "android.skip_update = True\n\n"
               "p4a.branch = master\n"
           )
