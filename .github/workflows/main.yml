@@ -63,6 +63,33 @@ jobs:
         run: |
           pip install --upgrade buildozer cython
 
+      - name: Prepare compatible Python and Pygame recipes
+        run: |
+          mkdir -p .buildozer/android/platform
+          git clone --depth 1 https://github.com/kivy/python-for-android.git .buildozer/android/platform/python-for-android
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          recipes = {
+              "python3": "3.13.11",
+              "pygame": "2.6.1",
+          }
+          root = Path(".buildozer/android/platform/python-for-android/pythonforandroid/recipes")
+          for recipe, version in recipes.items():
+              path = root / recipe / "__init__.py"
+              source = path.read_text()
+              updated, count = re.subn(
+                  r"(?m)^(\s*version\s*=\s*)['\"][^'\"]+['\"]$",
+                  rf"\g<1>'{version}'",
+                  source,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit(f"Could not pin {recipe} recipe to {version}")
+              path.write_text(updated)
+          PY
+
       - name: Build APK
         run: |
           buildozer android debug
