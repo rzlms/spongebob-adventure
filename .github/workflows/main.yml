@@ -36,6 +36,13 @@ jobs:
 
       - name: Configure stable SDK for Buildozer
         run: |
+          sdkmanager_path="$(find "$ANDROID_SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' -print -quit)"
+          if [ -z "$sdkmanager_path" ]; then
+            echo "Android SDK manager not found"
+            exit 1
+          fi
+          mkdir -p "$ANDROID_SDK_ROOT/tools/bin"
+          ln -sf "$sdkmanager_path" "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
           python3 - <<'PY'
           from pathlib import Path
           import os
