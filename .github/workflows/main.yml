@@ -36,8 +36,21 @@ jobs:
 
       - name: Configure stable SDK for Buildozer
         run: |
-          echo "android.sdk_path = $ANDROID_SDK_ROOT" >> buildozer.spec
-          echo "android.skip_update = True" >> buildozer.spec
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          path = Path("buildozer.spec")
+          spec = path.read_text()
+          section = "[buildozer]\n"
+          if section not in spec:
+              raise SystemExit("Buildozer config section not found")
+          settings = (
+              f"android.sdk_path = {os.environ['ANDROID_SDK_ROOT']}\n"
+              "android.skip_update = True\n\n"
+          )
+          path.write_text(spec.replace(section, settings + section, 1))
+          PY
 
       - name: Install buildozer
         run: |
