@@ -24,7 +24,7 @@ jobs:
 
       - name: Install buildozer
         run: |
-          pip install buildozer cython
+          pip install --upgrade buildozer cython
 
       - name: Build APK
         run: |
