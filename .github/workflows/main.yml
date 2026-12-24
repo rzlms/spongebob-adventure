@@ -75,6 +75,7 @@ jobs:
 
           recipes = {
               "python3": "3.13.11",
+              "hostpython3": "3.13.11",
               "pygame": "2.6.1",
           }
           root = Path(".buildozer/android/platform/python-for-android/pythonforandroid/recipes")
